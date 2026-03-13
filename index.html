@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matrix Transform Lab — Manim Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- ─── sidebar ─── -->
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <h1>Matrix Transform Lab</h1>
+          <p class="subtitle">Powered by 3b1b's Manim engine</p>
+        </header>
+
+        <!-- matrix size -->
+        <div class="card">
+          <label class="label" for="dimSelect">Matrix Size</label>
+          <select id="dimSelect">
+            <option value="1">1 × 1</option>
+            <option value="2" selected>2 × 2</option>
+            <option value="3">3 × 3</option>
+          </select>
+        </div>
+
+        <!-- matrix A -->
+        <div class="card">
+          <h2>Matrix A</h2>
+          <div id="matrixA" class="matrix-grid cols-2"></div>
+        </div>
+
+        <!-- matrix B -->
+        <div class="card">
+          <h2>Matrix B</h2>
+          <div id="matrixB" class="matrix-grid cols-2"></div>
+        </div>
+
+        <!-- actions -->
+        <div class="actions">
+          <button id="renderBtn" class="btn btn-primary">
+            <span id="renderBtnText">Render Transformation</span>
+            <span id="renderSpinner" class="spinner hidden"></span>
+          </button>
+          <button id="resetBtn" class="btn">Reset</button>
+        </div>
+
+        <!-- result -->
+        <div class="card">
+          <h2>Result (B × A)</h2>
+          <pre id="resultMatrix" class="matrix-display">—</pre>
+        </div>
+
+        <p id="statusText" class="status">Ready.</p>
+      </aside>
+
+      <!-- ─── main viewport ─── -->
+      <main class="viewport">
+        <div class="video-wrap" id="videoWrap">
+          <div class="placeholder" id="placeholder">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <p>Enter matrices and click <strong>Render Transformation</strong></p>
+          </div>
+          <video id="manimVideo" controls preload="metadata"></video>
+          <img id="manimImage" alt="Manim render" />
+        </div>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
